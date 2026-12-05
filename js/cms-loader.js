@@ -1,5 +1,44 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  // Mobile menu toggle
+  const isEnglish = window.location.pathname.includes("/en/");
+  const basePath = isEnglish ? "../includes/" : "includes/";
+  const suffix = isEnglish ? "-en.html" : "-fr.html";
+
+  // 1. Load Shared Header & Footer
+  const headerSlot = document.getElementById("site-header");
+  const footerSlot = document.getElementById("site-footer");
+
+  if (headerSlot) {
+    const res = await fetch(`${basePath}header${suffix}`);
+    if (res.ok) headerSlot.innerHTML = await res.text();
+  }
+  if (footerSlot) {
+    const res = await fetch(`${basePath}footer${suffix}`);
+    if (res.ok) footerSlot.innerHTML = await res.text();
+  }
+
+  // Highlight active link & map FR | EN toggle to matching page
+  const pageMap = {
+    "index.html": "index.html",
+    "chambres-tarifs.html": "rooms-rates.html",
+    "rooms-rates.html": "chambres-tarifs.html",
+    "groupes.html": "groups.html",
+    "groups.html": "groupes.html",
+    "tourisme.html": "tourism.html",
+    "tourism.html": "tourisme.html",
+    "contact.html": "contact.html"
+  };
+
+  const currentFile = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    if (link.classList.contains("lang-switch")) {
+      const target = pageMap[currentFile] || "index.html";
+      link.href = isEnglish ? `../${target}` : `en/${target}`;
+    } else if (link.getAttribute("href") === currentFile && !link.classList.contains("btn")) {
+      link.classList.add("active");
+    }
+  });
+
+  // Mobile menu toggle (wired after header loads)
   const toggleBtn = document.querySelector(".menu-toggle");
   const navLinks = document.querySelector(".nav-links");
   if (toggleBtn && navLinks) {
@@ -8,7 +47,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // Load page-specific JSON data
+  // 2. Load page-specific JSON data from Pages CMS
   const pageDataFile = document.body.getAttribute("data-cms-source");
   if (!pageDataFile) return;
 
@@ -16,7 +55,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const response = await fetch(pageDataFile);
     const data = await response.json();
 
-    // Populate simple text & image fields
     document.querySelectorAll("[data-cms]").forEach(el => {
       const key = el.getAttribute("data-cms");
       if (data[key] !== undefined) {
@@ -30,7 +68,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    // Populate features list on Homepages
     const featureList = document.querySelector("[data-cms-list='features']");
     if (featureList && Array.isArray(data.features)) {
       featureList.innerHTML = data.features
@@ -38,19 +75,17 @@ document.addEventListener("DOMContentLoaded", async () => {
         .join("");
     }
 
-    // Populate Room & Rate cards on Rooms/Rates pages
     const roomsContainer = document.querySelector("[data-cms-rooms]");
     if (roomsContainer && Array.isArray(data.rooms)) {
       const lang = roomsContainer.getAttribute("data-lang") || "fr";
       const perNightLabel = lang === "en" ? "/ night" : "/ nuit";
       const guestsLabel = lang === "en" ? "Capacity:" : "Capacité :";
       const bookLabel = lang === "en" ? "Inquire / Book" : "Réserver / Demander";
-      const contactHref = lang === "en" ? "contact.html" : "contact.html";
 
       roomsContainer.innerHTML = data.rooms
         .map(room => {
           const desc = lang === "en" ? room.desc_en : room.desc_fr;
-          const imgSrc = room.photo || (lang === "en" ? "../images/room-default.jpg" : "images/room-default.jpg");
+          const imgSrc = room.photo || (lang === "en" ? "../images/IMG-0484_JPG.avif" : "images/IMG-0484_JPG.avif");
           return `
             <article class="card">
               <img src="${imgSrc}" alt="${room.name}">
@@ -59,7 +94,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 ${guestsLabel} ${room.capacity} &bull; ${room.price_eur} € ${perNightLabel}
               </p>
               <p style="margin-bottom: 1.25rem;">${desc}</p>
-              <a href="${contactHref}" class="btn">${bookLabel}</a>
+              <a href="contact.html" class="btn">${bookLabel}</a>
             </article>
           `;
         })
@@ -69,4 +104,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("CMS loading error:", err);
   }
 });
-        
+
+
+  
+       
+            
