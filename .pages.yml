@@ -17,6 +17,14 @@ content:
       - name: hero_image
         label: Photo Principale
         type: image
+        
+        name: blazon_image
+        label: Blason / Logo
+        type: image
+   -    name: about_image
+        label: Photo de la Maison (Présentation)
+        type: image
+
       - name: about_title
         label: Titre Présentation
         type: string
