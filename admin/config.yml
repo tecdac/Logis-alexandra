@@ -1,0 +1,56 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Contenu du Site (FR / EN)"
+    files:
+      - label: "Page d'Accueil (Français)"
+        name: "home_fr"
+        file: "data/home-fr.json"
+        fields:
+          - { label: "Titre Principal (Hero)", name: "hero_title", widget: "string" }
+          - { label: "Sous-titre (Capacité & Accueil)", name: "hero_subtitle", widget: "text" }
+          - { label: "Photo Principale", name: "hero_image", widget: "image" }
+          - { label: "Titre Présentation", name: "about_title", widget: "string" }
+          - { label: "Texte de Présentation", name: "about_text", widget: "text" }
+          - { label: "Taxe de séjour (%)", name: "tourist_tax", widget: "string", default: "5,5 %" }
+          - label: "Points Forts (Liste)"
+            name: "features"
+            widget: "list"
+            field: { label: "Point fort", name: "item", widget: "string" }
+
+      - label: "Home Page (English)"
+        name: "home_en"
+        file: "data/home-en.json"
+        fields:
+          - { label: "Main Hero Title", name: "hero_title", widget: "string" }
+          - { label: "Hero Subtitle", name: "hero_subtitle", widget: "text" }
+          - { label: "Hero Photo", name: "hero_image", widget: "image" }
+          - { label: "About Section Title", name: "about_title", widget: "string" }
+          - { label: "About Description", name: "about_text", widget: "text" }
+          - label: "Tourist Tax (%)", name: "tourist_tax", widget: "string", default: "5.5%" }
+          - label: "Highlights List"
+            name: "features"
+            widget: "list"
+            field: { label: "Highlight", name: "item", widget: "string" }
+
+      - label: "Tarifs & Chambres / Rates & Rooms"
+        name: "rates"
+        file: "data/rates.json"
+        fields:
+          - { label: "Année Tarifaire (ex: 2026)", name: "rate_year", widget: "string" }
+          - label: "Suites & Chambres"
+            name: "rooms"
+            widget: "list"
+            fields:
+              - { label: "Nom de la Chambre", name: "name", widget: "string" }
+              - { label: "Capacité (personnes)", name: "capacity", widget: "string" }
+              - { label: "Tarif Nuitée (€)", name: "price_eur", widget: "string" }
+              - { label: "Description (FR)", name: "desc_fr", widget: "text" }
+              - { label: "Description (EN)", name: "desc_en", widget: "text" }
+              - { label: "Photo", name: "photo", widget: "image" }
