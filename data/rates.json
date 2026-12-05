@@ -1,15 +1,37 @@
 {
-  "hero_title": "Celebrate Your Milestones at Le Logis Alexandra",
-  "hero_subtitle": "Rent our entire historic boutique inn in La Trimouille (up to 33 guests) for your birthday, family reunion, or special celebration.",
-  "hero_image": "/images/hero-village.jpg",
-  "about_title": "An Unforgettable Stay with Family or Friends",
-  "about_text": "Formerly the Hôtel de la Paix, this charming character home has been completely renovated in an elegant traditional style. Comfortable for all generations and very affordable, everything is provided on site except your food, drinks, and personal items.",
-  "tourist_tax": "5.5%",
-  "features": [
-    "10 contemporary private bathrooms offering space and comfort",
-    "Large 50 m² living room with TV, DVD player, and library",
-    "Flexible 45 m² dining room and large 45 m² fully equipped kitchen",
-    "Ground-floor accessible bedroom with adapted en-suite bathroom",
-    "Free Wi-Fi throughout the property and private on-site parking"
+  "rate_year": "2026",
+  "rooms": [
+    {
+      "name": "Suite Françoise Sagan",
+      "capacity": "2 - 4 pers.",
+      "price_eur": "110",
+      "desc_fr": "Suite spacieuse et lumineuse décorée dans un style français élégant avec salle d'eau privative contemporaine.",
+      "desc_en": "Spacious, bright suite decorated in an elegant French style with a contemporary private en-suite bathroom.",
+      "photo": "/images/room-default.jpg"
+    },
+    {
+      "name": "Suite George Sand",
+      "capacity": "2 - 4 pers.",
+      "price_eur": "110",
+      "desc_fr": "Suite de charme offrant calme et confort traditionnel avec salle d'eau privative moderne.",
+      "desc_en": "Charming suite offering peace and traditional comfort with a modern private en-suite bathroom.",
+      "photo": "/images/room-default.jpg"
+    },
+    {
+      "name": "Suite Anatole France",
+      "capacity": "2 - 3 pers.",
+      "price_eur": "105",
+      "desc_fr": "Suite raffinée idéale pour un séjour reposant avec salle d'eau privative.",
+      "desc_en": "Refined suite ideal for a relaxing stay with a private en-suite bathroom.",
+      "photo": "/images/room-default.jpg"
+    },
+    {
+      "name": "Chambre Accessible (Rez-de-chaussée)",
+      "capacity": "2 pers.",
+      "price_eur": "95",
+      "desc_fr": "Chambre de plain-pied au rez-de-chaussée avec salle d'eau adaptée aux personnes à mobilité réduite.",
+      "desc_en": "Ground-floor step-free bedroom with an en-suite bathroom adapted for guests with reduced mobility.",
+      "photo": "/images/room-default.jpg"
+    }
   ]
 }
