@@ -1,27 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Name of your property</title>
-    <link rel="stylesheet" href="../style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Logis Alexandra — Boutique Country House in La Trimouille</title>
+  <link rel="stylesheet" href="../css/style.css" />
 </head>
-<body>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="rooms-rates.html">Rooms & Rates</a></li>
-                <li><a href="../index.html">Français</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <h1>Welcome to our property</h1>
-        <p>Discover our stays and special offers.</p>
-    </main>
-    <footer>
-        <p>&copy; 2023 - All rights reserved</p>
-    </footer>
+<body data-cms-source="../data/home-en.json">
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <img src="../images/blazon.jpg" alt="Le Logis Alexandra Crest" />
+        <div>
+          <div class="brand-title">Le Logis Alexandra</div>
+          <div class="brand-sub">Boutique Country House &bull; La Trimouille</div>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="rooms-rates.html">Rooms &amp; Rates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../index.html" class="lang-switch">FR | EN</a></li>
+        <li><a href="contact.html" class="btn">Book Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero" data-cms="hero_image" data-cms-bg>
+    <div class="container">
+      <h1 data-cms="hero_title">Celebrate Your Milestones at Le Logis Alexandra</h1>
+      <p data-cms="hero_subtitle">Rent our entire historic boutique inn in La Trimouille (up to 33 guests) for your birthday, family reunion, or special celebration.</p>
+      <a href="contact.html" class="btn">Request a Quote / Book</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-bottom">
+      &copy; 2026 Le Logis Alexandra. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="../js/cms-loader.js"></script>
 </body>
 </html>
+
