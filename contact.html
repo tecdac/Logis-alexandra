@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Réservation — Le Logis Alexandra</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <img src="images/blazon.jpg" alt="Blason Le Logis Alexandra" />
+        <div>
+          <div class="brand-title">Le Logis Alexandra</div>
+          <div class="brand-sub">Maison de Charme &bull; La Trimouille</div>
+        </div>
+      </a>
+
+      <button class="menu-toggle" aria-label="Menu">&#9776;</button>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="chambres-tarifs.html">Chambres &amp; Tarifs</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+        <li><a href="en/contact.html" class="lang-switch">FR | EN</a></li>
+        <li><a href="contact.html" class="btn">Réserver</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="bg-stone" style="padding: 3rem 0;">
+    <div class="container section-header" style="margin-bottom: 0;">
+      <h1>Contact &amp; Demande de Réservation</h1>
+      <div class="divider"></div>
+      <p>Privatisation du domaine (jusqu'à 33 personnes) ou séjour en chambres d'hôtes à La Trimouille.</p>
+    </div>
+  </section>
+
+  <!-- Main Content: Form + Direct Details -->
+  <section>
+    <div class="container grid-2" style="align-items: start;">
+
+      <!-- Netlify Contact Form -->
+      <div class="card">
+        <h2 style="margin-bottom: 0.5rem;">Envoyer un message</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Remplissez ce formulaire et Alexandra vous répondra dans les plus brefs délais.
+        </p>
+
+        <form name="contact-fr" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact-fr" />
+          <p style="display: none;">
+            <label>Ne pas remplir : <input name="bot-field" /></label>
+          </p>
+
+          <div class="form-group">
+            <label for="nom">Nom complet *</label>
+            <input type="text" id="nom" name="nom" required placeholder="Votre nom et prénom" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Adresse e-mail *</label>
+            <input type="email" id="email" name="email" required placeholder="vous@exemple.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="telephone">Téléphone / SMS</label>
+            <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" />
+          </div>
+
+          <div class="form-group">
+            <label for="type-sejour">Type de séjour souhaité</label>
+            <select id="type-sejour" name="type-sejour">
+              <option value="Gîte de groupe (Privatisation complète)">Gîte de groupe (Privatisation complète)</option>
+              <option value="Chambre d'hôtes / Suite">Chambre d'hôtes / Suite</option>
+              <option value="Événement / Fête de famille">Événement / Fête de famille</option>
+              <option value="Autre demande">Autre demande</option>
+            </select>
+          </div>
+
+          <div class="grid-2" style="gap: 1rem;">
+            <div class="form-group">
+              <label for="arrivee">Date d'arrivée souhaitée</label>
+              <input type="date" id="arrivee" name="arrivee" />
+            </div>
+            <div class="form-group">
+              <label for="personnes">Nombre de personnes</label>
+              <input type="number" id="personnes" name="personnes" min="1" max="33" placeholder="Ex. 18" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Votre message *</label>
+            <textarea id="message" name="message" rows="5" required placeholder="Précisez vos dates, le nombre de chambres souhaitées ou toute question..."></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%; font-size: 1.05rem;">Envoyer la demande</button>
+        </form>
+      </div>
+
+      <!-- Direct Contact Information -->
+      <div>
+        <div class="card" style="margin-bottom: 1.75rem;">
+          <h3>Coordonnées Directes</h3>
+          <div class="divider" style="margin: 0.75rem 0 1.25rem;"></div>
+          <ul class="feature-list">
+            <li><strong>Adresse :</strong> 5 rue de la Liberté, 86290 La Trimouille, Nouvelle-Aquitaine, France</li>
+            <li><strong>Téléphone / SMS :</strong> <a href="tel:+33665398980" style="color: var(--accent-gold); font-weight: 600;">06 65 39 89 80</a></li>
+            <li><strong>E-mail :</strong> <a href="mailto:lelogisalexandra@gmail.com" style="color: var(--accent-gold); font-weight: 600;">lelogisalexandra@gmail.com</a></li>
+            <li><strong>Stationnement :</strong> Parking privé gratuit sur place</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Informations Pratiques</h3>
+          <div class="divider" style="margin: 0.75rem 0 1.25rem;"></div>
+          <p style="margin-bottom: 0.75rem;">
+            <strong>Accueil bilingue :</strong> Alexandra vous accueille en français et en anglais.
+          </p>
+          <p style="margin-bottom: 0.75rem;">
+            <strong>Formule clé en main :</strong> Draps, linge de maison et équipements de cuisine fournis. Seule la taxe de séjour (5,5 % du montant net de la location) s'ajoute au tarif.
+          </p>
+          <p>
+            <strong>Accessibilité :</strong> Une chambre avec salle d'eau adaptée est disponible au rez-de-chaussée.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container grid-3">
+      <div>
+        <h3>Le Logis Alexandra</h3>
+        <p>5 rue de la Liberté<br />86290 La Trimouille<br />Nouvelle-Aquitaine, France</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Tél / SMS : 06 65 39 89 80<br />E-mail : lelogisalexandra@gmail.com</p>
+      </div>
+      <div>
+        <h3>Navigation</h3>
+        <p>
+          <a href="index.html">Accueil</a> &bull;
+          <a href="chambres-tarifs.html">Chambres &amp; Tarifs</a> &bull;
+          <a href="en/contact.html">English</a>
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      &copy; 2026 Le Logis Alexandra. Tous droits réservés.
+    </div>
+  </footer>
+
+  <script src="js/cms-loader.js"></script>
+</body>
+</html>
