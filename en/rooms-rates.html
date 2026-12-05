@@ -20,6 +20,82 @@
         <h1>Our Rooms and Rates</h1>
         <p>Check our nightly rates and book your stay.</p>
     </main>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooms &amp; Rates — Le Logis Alexandra</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body data-cms-source="../data/rates.json">
+
+  <header>
+    <div class="container nav-bar">
+      <a href="index.html" class="brand">
+        <img src="../images/blazon.jpg" alt="Le Logis Alexandra Crest" />
+        <div>
+          <div class="brand-title">Le Logis Alexandra</div>
+          <div class="brand-sub">Boutique Country House &bull; La Trimouille</div>
+        </div>
+      </a>
+      <button class="menu-toggle" aria-label="Menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="rooms-rates.html" class="active">Rooms &amp; Rates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../chambres-tarifs.html" class="lang-switch">FR | EN</a></li>
+        <li><a href="contact.html" class="btn">Book Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="bg-stone" style="padding: 3rem 0;">
+    <div class="container section-header" style="margin-bottom: 0;">
+      <h1>Rooms &amp; <span data-cms="rate_year">2026</span> Rates</h1>
+      <div class="divider"></div>
+      <p>All suites and guest rooms feature contemporary private en-suite bathrooms and complimentary Wi-Fi.</p>
+    </div>
+  </section>
+
+  <!-- Dynamic Room Cards Loaded from data/rates.json -->
+  <section>
+    <div class="container">
+      <div class="grid-2" data-cms-rooms data-lang="en">
+        <!-- Rooms populate automatically here via cms-loader.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Group Privatization & Tax Info -->
+  <section class="bg-stone">
+    <div class="container">
+      <div class="card" style="max-width: 820px; margin: 0 auto; text-align: center;">
+        <h2>Full-House Group Rental</h2>
+        <div class="divider"></div>
+        <p style="margin-bottom: 1rem;">
+          Looking to reserve the entire property exclusively (up to 33 guests) for a family reunion, milestone birthday, or retreat? Get in touch for a tailored group quote based on your dates and party size.
+        </p>
+        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+          <em>Everything is provided on site (bed linens, towels, full kitchen equipment) except your food, drinks, and personal items. Additional local tourist tax: 5.5% of the net rental rate.</em>
+        </p>
+        <a href="contact.html" class="btn">Request a Group Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-bottom">
+      &copy; 2026 Le Logis Alexandra. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script src="../js/cms-loader.js"></script>
+</body>
+</html>
+
+    
     <footer>
         <p>&copy; 2023 - All rights reserved</p>
     </footer>
