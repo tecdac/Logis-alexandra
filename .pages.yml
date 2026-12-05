@@ -1,0 +1,92 @@
+media:
+  input: images
+  output: /images
+
+content:
+  - name: home_fr
+    label: Page d'Accueil (Français)
+    type: file
+    path: data/home-fr.json
+    fields:
+      - name: hero_title
+        label: Titre Principal (Hero)
+        type: string
+      - name: hero_subtitle
+        label: Sous-titre (Capacité & Accueil)
+        type: text
+      - name: hero_image
+        label: Photo Principale
+        type: image
+      - name: about_title
+        label: Titre Présentation
+        type: string
+      - name: about_text
+        label: Texte de Présentation
+        type: text
+      - name: tourist_tax
+        label: Taxe de séjour (%)
+        type: string
+      - name: features
+        label: Points Forts (Liste)
+        type: string
+        list: true
+
+  - name: home_en
+    label: Home Page (English)
+    type: file
+    path: data/home-en.json
+    fields:
+      - name: hero_title
+        label: Main Hero Title
+        type: string
+      - name: hero_subtitle
+        label: Hero Subtitle
+        type: text
+      - name: hero_image
+        label: Hero Photo
+        type: image
+      - name: about_title
+        label: About Section Title
+        type: string
+      - name: about_text
+        label: About Description
+        type: text
+      - name: tourist_tax
+        label: Tourist Tax (%)
+        type: string
+      - name: features
+        label: Highlights List
+        type: string
+        list: true
+
+  - name: rates
+    label: Tarifs & Chambres / Rates & Rooms
+    type: file
+    path: data/rates.json
+    fields:
+      - name: rate_year
+        label: Année Tarifaire (ex. 2026)
+        type: string
+      - name: rooms
+        label: Suites & Chambres
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nom de la Chambre
+            type: string
+          - name: capacity
+            label: Capacité (personnes)
+            type: string
+          - name: price_eur
+            label: Tarif Nuitée (€)
+            type: string
+          - name: desc_fr
+            label: Description (FR)
+            type: text
+          - name: desc_en
+            label: Description (EN)
+            type: text
+          - name: photo
+            label: Photo
+            type: image
